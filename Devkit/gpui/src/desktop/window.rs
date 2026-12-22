@@ -59,6 +59,7 @@ thread_local! {
 
 #[derive(Clone)]
 struct Shown {
+    window: gpui::AnyWindowHandle,
     bounds: Bounds<Pixels>,
     scale: f32,
     scene: stage::Scene,
@@ -90,7 +91,9 @@ fn request_frame(window: &mut Window) {
 }
 
 fn advance(window: &mut Window, cx: &mut App) {
-    let Some(shown) = SHOWN.with_borrow(Option::clone).filter(|s| s.scale == window.scale_factor()) else {
+    let Some(shown) = SHOWN.with_borrow(Option::clone)
+        .filter(|s| s.window == window.window_handle() && s.scale == window.scale_factor())
+    else {
         return window.refresh();
     };
     let Some(scene) = stage_frame(shown.bounds, window, cx) else { return };
@@ -231,14 +234,19 @@ impl Render for Screen {
                 field::track(div().size_full()).child(
                 canvas(
                     |bounds, window, cx| {
+                        let handle = window.window_handle();
                         let scale = window.scale_factor();
-                        let next = NEXT.take().filter(|n| n.bounds == bounds && n.scale == scale);
+                        let matches = |s: &Shown| s.window == handle && s.bounds == bounds && s.scale == scale;
+                        let next = NEXT.take().filter(|n| window.is_visible() && matches(n));
                         let Some(scene) = next.map(|n| n.scene).or_else(|| stage_frame(bounds, window, cx)) else {
+                            if !window.is_visible() {
+                                return SHOWN.with_borrow(Option::clone).filter(matches).map(|s| s.scene).unwrap_or_default();
+                            }
                             SHOWN.set(None);
                             return stage::Scene::default();
                         };
                         surface::painted(scene.len());
-                        SHOWN.set(Some(Shown { bounds, scale, scene: scene.clone() }));
+                        SHOWN.set(Some(Shown { window: handle, bounds, scale, scene: scene.clone() }));
                         scene
                     },
                     |_, scene, window, cx| {

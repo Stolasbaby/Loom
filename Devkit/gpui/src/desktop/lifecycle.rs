@@ -169,6 +169,11 @@ fn minimize_skips_redraws() {
     assert!(visible.frames >= 1);
     let frames = visible.frames;
     let probe = FRAMES.get();
+    let quads = |_: gpui::AnyView, window: &mut gpui::Window, _: &mut gpui::App| {
+        window.painted_quads().into_iter().map(|q| q.bounds).collect::<Vec<_>>()
+    };
+    let before = cx.update_window(handle.into(), quads).expect("read visible frame");
+    assert!(!before.is_empty());
 
     cx.simulate_window_visibility_change(handle.into(), WindowVisibility::Hidden);
     cx.run_until_parked();
@@ -185,11 +190,25 @@ fn minimize_skips_redraws() {
         window.draw(cx).clear(cx);
     })
     .expect("idle minimized");
+    assert_eq!(cx.update_window(handle.into(), quads).expect("read hidden frame"), before);
     let hidden = surface::snapshot();
     assert_eq!(hidden.frames, frames);
     assert_eq!(FRAMES.get(), probe);
     assert!(hidden.skipped >= 1);
     assert!(!hidden.visible);
+
+    cx.simulate_window_resize(handle.into(), size(px(0.), px(0.)));
+    draw_test(&mut cx, handle);
+    assert!(surface::snapshot().lost);
+    assert!(cx.update_window(handle.into(), quads).expect("read zero-size frame").is_empty());
+    cx.simulate_window_resize(handle.into(), size(px(RESIZED_WIDTH), px(RESIZED_HEIGHT)));
+    NUDGE.set(40.);
+    cx.simulate_window_visibility_change(handle.into(), WindowVisibility::Visible);
+    cx.run_until_parked();
+    draw_test(&mut cx, handle);
+    let restored = cx.update_window(handle.into(), quads).expect("read restored frame");
+    assert_eq!(restored.len(), before.len());
+    assert_ne!(restored, before);
 
     drop(cx);
     assert_eq!(surface::live(), 0);
