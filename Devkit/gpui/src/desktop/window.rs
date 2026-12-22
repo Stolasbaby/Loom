@@ -104,6 +104,8 @@ fn advance(window: &mut Window, cx: &mut App) {
 }
 
 pub fn forget() {
+    PENDING.take();
+    GENERATION.set(GENERATION.get() + 1);
     SHOWN.set(None);
     NEXT.set(None);
     STAGING.set(false);
@@ -383,7 +385,8 @@ pub fn loom_host_run(
     let title = title.to_str().to_owned();
     let extent = size(px(width.clamp(100., 8192.)), px(height.clamp(100., 8192.)));
     std::panic::catch_unwind(|| {
-        gpui_platform::application().run(move |cx: &mut App| {
+        let app = gpui_platform::application().with_quit_mode(gpui::QuitMode::LastWindowClosed);
+        app.run(move |cx: &mut App| {
             load_fonts(cx);
             #[cfg(target_os = "windows")]
             super::displays::watch(cx);
@@ -409,12 +412,6 @@ pub fn loom_host_run(
                 gpui::Result::<()>::Ok(())
             })
             .detach_and_log_err(cx);
-            cx.on_window_closed(|cx, _| {
-                if surface::live() == 0 {
-                    cx.quit();
-                }
-            })
-            .detach();
             cx.activate(true);
         });
     })
