@@ -117,6 +117,18 @@ def mapping(root):
     return icons
 
 
+def peer_preview(text):
+    mock = json.loads(text)
+    for scenario in mock.get("scenarios", {}).values():
+        for row in scenario.get("state", {}).get("rows", []):
+            card = row.get("card")
+            if card and card.get("icon") == "" and card.get("fill") == "#ffffffff":
+                card["fill"] = "card"
+                if card.get("separator") == "#e0e0e0ff":
+                    card["separator"] = "separator"
+    return json.dumps(mock, ensure_ascii=False, indent=1) + "\n"
+
+
 def closure(root, screens):
     found, queue = {}, [root / folder / f"{name}.loom" for name, folder in screens.items()]
     while queue:
@@ -227,7 +239,11 @@ def main():
         sys.exit("usage: sync-fixtures.py <telegram repository> [output folder [screen=folder ...]]")
     root = pathlib.Path(sys.argv[1]).resolve()
     output = pathlib.Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE
-    screens = closure(root, dict(item.split("=", 1) for item in sys.argv[3:]) or SCREENS)
+    custom = dict(item.split("=", 1) for item in sys.argv[3:])
+    screens = closure(root, custom or SCREENS)
+    peer = "peer.info.page.mock.json"
+    if not custom and peer in screens:
+        screens[peer] = peer_preview(screens[peer])
     fixtures = output / "fixtures"
     fixtures.mkdir(parents=True, exist_ok=True)
     for name, text in screens.items():
