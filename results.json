@@ -1,0 +1,919 @@
+{
+  "base": "b760c7b38441ba4652ed603e7a03bd7e643774ec",
+  "head": "3c5544647288707ea25ae1e79a5e4c93c5466467",
+  "version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "samples": [
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54583296,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41984000,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41979904,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54583296,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54595584,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41967616,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41967616,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54583296,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54562816,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41955328,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 41984000,
+      "live": [
+        12582912,
+        12582912,
+        12582912
+      ],
+      "peak": 25165824,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 1,
+      "peak_wset": 54579200,
+      "live": [
+        12582912,
+        25165824,
+        12582912
+      ],
+      "peak": 37748736,
+      "uploads": 3,
+      "input": 37748736,
+      "removed": 3
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205619200,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205651968,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205619200,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155242496,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155279360,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205639680,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205639680,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "queued",
+      "count": 4,
+      "peak_wset": 205639680,
+      "live": [
+        50331648,
+        100663296,
+        50331648
+      ],
+      "peak": 150994944,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155287552,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104898560,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104910848,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104890368,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104910848,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155283456,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155283456,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104910848,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 104914944,
+      "live": [
+        50331648,
+        50331648,
+        0,
+        50331648
+      ],
+      "peak": 50331648,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "release",
+      "count": 4,
+      "peak_wset": 155283456,
+      "live": [
+        50331648,
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130088960,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104923136,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104910848,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130113536,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130109440,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104910848,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104914944,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130129920,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130097152,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104890368,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "head",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 104886272,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 75497472,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "mixed",
+      "count": 4,
+      "peak_wset": 130084864,
+      "live": [
+        50331648,
+        75497472,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 8,
+      "input": 100663296,
+      "removed": 8
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155295744,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155287552,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155283456,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155267072,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "head",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155271168,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    },
+    {
+      "tag": "base",
+      "case": "drawn",
+      "count": 4,
+      "peak_wset": 155262976,
+      "live": [
+        50331648,
+        50331648,
+        50331648
+      ],
+      "peak": 100663296,
+      "uploads": 12,
+      "input": 150994944,
+      "removed": 12
+    }
+  ]
+}
