@@ -144,7 +144,6 @@ pub(in crate::v2) struct Cache {
     path_key: Vec<u8>,
     outlines: Map<Vec<u8>, (Rc<slice::Outline>, bool)>,
     outline_key: Vec<u8>,
-    pub(super) retained: Vec<Rc<Texture>>,
     pub(super) retained_texts: Vec<Rc<[Glyph]>>,
 }
 
@@ -205,7 +204,6 @@ impl Cache {
         for level in &mut self.levels {
             level.clear();
         }
-        self.retained.clear();
         self.retained_texts.clear();
         if reset {
             self.tiles.clear();

@@ -101,7 +101,7 @@ impl State {
         scene.insert_primitive(sprite.with_premultiplied_alpha());
     }
 
-    fn image(self, scene: &mut Scene, item: &Record, retained: &mut Vec<Rc<Texture>>) {
+    fn image(self, scene: &mut Scene, item: &Record) {
         let p = item.p;
         let shape = self.shape(item);
         let [x, y, w, h] = floats(p, 48);
@@ -151,7 +151,6 @@ impl State {
         tile.bounds.origin.y.0 += top;
         tile.bounds.size = size(DevicePixels(width), DevicePixels(height));
         state.sprite(scene, tile, shape, opacity);
-        retained.push(image.clone());
     }
 
     fn text(self, scene: &mut Scene, item: &Record, retained: &mut Vec<Rc<[Glyph]>>) {
@@ -167,6 +166,8 @@ impl State {
         let content_mask = self.mask();
         let glyphs = item.text.unwrap();
         let mut opened = false;
+        let mut last_color_page = 0;
+        let mut separate_colors = false;
         for glyph in glyphs.iter() {
             let tile = glyph.mask.tile;
             let bounds = rect(
@@ -183,12 +184,20 @@ impl State {
                 opened = true;
             }
             if tile.texture_id.kind == AtlasTextureKind::Polychrome {
+                separate_colors |= tile.texture_id.index < last_color_page;
+                last_color_page = tile.texture_id.index;
                 let shape = Shape {
                     bounds,
                     radii: Default::default(),
                     curve: Default::default(),
                 };
+                if separate_colors {
+                    scene.push_layer();
+                }
                 self.sprite(scene, tile, shape, glyph.color.a * opacity);
+                if separate_colors {
+                    scene.pop_layer();
+                }
             } else {
                 scene.insert_primitive(MonochromeSprite {
                     order: 0,
@@ -319,7 +328,7 @@ impl Painter<'_, '_> {
                         self.gradient(scene, state, item)?
                     }
                 }
-                5 => state.image(scene, item, &mut self.cache.retained),
+                5 => state.image(scene, item),
                 6 => {
                     #[cfg(has_paths)]
                     if let Some(path) = self.cache.path(item, state)? {
