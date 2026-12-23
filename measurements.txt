@@ -1,0 +1,99 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+base=4751b809c2827a49e90b0a2fbe194ddcafcc28f7 head=65eda25d6f59781ddcc392bb44d1a833ec7dfc95
+
+running 6 tests
+test v2::probe::a_frame_cut_before_its_pixels_draws_like_a_whole_one ... ok
+test v2::probe::a_pending_scene_keeps_its_tiles_across_rejection_release_and_retry ... ok
+test v2::probe::a_refused_frame_leaves_every_resource_as_it_was ... ok
+test v2::probe::only_the_visible_part_of_a_picture_is_kept ... ok
+test v2::probe::resource_lifetime_and_atomic_validation ... ok
+test v2::probe::skipped_frame_preserves_resource_updates ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+ 
+
+running 1 test
+test v2::probe::a_skipped_frame_releases_only_the_pictures_it_drops ... FAILED
+
+failures:
+
+---- v2::probe::a_skipped_frame_releases_only_the_pictures_it_drops stdout ----
+
+thread 'v2::probe::a_skipped_frame_releases_only_the_pictures_it_drops' (3032) panicked at base.rs:2979:5:
+assertion failed: old.upgrade().is_none()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    v2::probe::a_skipped_frame_releases_only_the_pictures_it_drops
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ 
+
+running 1 test
+test v2::probe::color_glyphs_keep_paint_order_when_a_picture_page_is_reused ... FAILED
+
+failures:
+
+---- v2::probe::color_glyphs_keep_paint_order_when_a_picture_page_is_reused stdout ----
+
+thread 'v2::probe::color_glyphs_keep_paint_order_when_a_picture_page_is_reused' (13012) panicked at base.rs:2790:5:
+at (10,2) expected [255, 0, 0, 255], got [0, 0, 255, 255]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    v2::probe::color_glyphs_keep_paint_order_when_a_picture_page_is_reused
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ 
+
+running 1 test
+test v2::probe::a_refused_list_drops_its_unpublished_pictures ... FAILED
+
+failures:
+
+---- v2::probe::a_refused_list_drops_its_unpublished_pictures stdout ----
+
+thread 'v2::probe::a_refused_list_drops_its_unpublished_pictures' (17628) panicked at base.rs:3036:9:
+assertion failed: s.spare.items.is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    v2::probe::a_refused_list_drops_its_unpublished_pictures
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ 
+
+running 10 tests
+test v2::probe::a_frame_cut_before_its_pixels_draws_like_a_whole_one ... ok
+test v2::probe::a_pending_scene_keeps_its_tiles_across_rejection_release_and_retry ... ok
+test v2::probe::a_refused_frame_leaves_every_resource_as_it_was ... ok
+test v2::probe::a_refused_list_drops_its_unpublished_pictures ... ok
+test v2::probe::a_skipped_frame_releases_only_the_pictures_it_drops ... ok
+test v2::probe::color_glyphs_keep_paint_order_when_a_picture_page_is_reused ... ok
+test v2::probe::kept_ranges_own_their_images_and_preserve_glyph_lifetimes ... ok
+test v2::probe::only_the_visible_part_of_a_picture_is_kept ... ok
+test v2::probe::resource_lifetime_and_atomic_validation ... ok
+test v2::probe::skipped_frame_preserves_resource_updates ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+ 
+queued   1 base peak=36 MiB, live=[12.0, 24.0, 12.0], uploads=3, process peak working set median=52.04 MiB range=52.04..52.05
+queued   1 head peak=24 MiB, live=[12.0, 12.0, 12.0], uploads=3, process peak working set median=40.05 MiB range=40.04..40.05
+queued   4 base peak=144 MiB, live=[48.0, 96.0, 48.0], uploads=12, process peak working set median=196.10 MiB range=196.09..196.11
+queued   4 head peak=96 MiB, live=[48.0, 48.0, 48.0], uploads=12, process peak working set median=148.09 MiB range=148.08..148.09
+release  4 base peak=96 MiB, live=[48.0, 48.0, 48.0, 48.0], uploads=8, process peak working set median=148.09 MiB range=148.07..148.09
+release  4 head peak=48 MiB, live=[48.0, 48.0, 0.0, 48.0], uploads=8, process peak working set median=100.06 MiB range=100.06..100.07
+mixed    4 base peak=96 MiB, live=[48.0, 72.0, 48.0], uploads=8, process peak working set median=124.07 MiB range=124.07..124.07
+mixed    4 head peak=72 MiB, live=[48.0, 48.0, 48.0], uploads=8, process peak working set median=100.06 MiB range=100.06..100.07
+drawn    4 base peak=96 MiB, live=[48.0, 48.0, 48.0], uploads=12, process peak working set median=148.08 MiB range=148.06..148.09
+drawn    4 head peak=96 MiB, live=[48.0, 48.0, 48.0], uploads=12, process peak working set median=148.09 MiB range=148.07..148.10
+rejected frame (op 0): 6 pairs, unpublished pixel buffers: 12 -> 0 MiB
+rejected frame (op 8): 6 pairs, unpublished pixel buffers: 12 -> 0 MiB
