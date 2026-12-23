@@ -1,0 +1,18 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09) GPUI 7f73dec971bfbb0be7742f8819d113a6368c4b44 Loom base 4751b809c2827a49e90b0a2fbe194ddcafcc28f7
+base State::text SHA256 67ebe3c6cdd6e6c54255d6ccdb203f7a35e513810c679446e573d561a988c603
+candidate State::text SHA256 2cc4beb68d98f687a28655c8bae7d1b29c9afa0284726325ecf1546e59a86740
+Linked: libgpui-c35b010a87af5152.rlib libtiny_skia-50ebec414446af85.rlib
+Expected base failure: overlap reversed: [C(1), C(0), C(1)], layout=0, depth=0, pair=(0,1), (id,order)=[(0, 1), (2, 2), (1, 2), (3, 2), (4, 3)]
+[C(1), C(0), C(1)] -> (id, order) [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5)] including two surrounding images
+[M(1), C(1), M(0), C(0), C(1)] -> (id, order) [(0, 1), (3, 2), (1, 2), (2, 2), (4, 3), (5, 4), (6, 5)] including two surrounding images
+[C(9), C(0), C(1), M(2), C(0)] -> (id, order) [(0, 1), (4, 2), (1, 2), (2, 3), (3, 4), (5, 5), (6, 6)] including two surrounding images
+PASS: 3 directed + 65625 exhaustive scenes; 215648 overlapping pairs; 3 overlapping sibling records
+Logical CPU: 8
+ordinary: batches [2, 2], median us/frame [86.647, 72.04], delta -16.9%, samples ns/frame [[117955, 97289, 72377, 73433, 66508, 68983, 74074, 109687, 81476, 91818, 105884, 118511], [106346, 73514, 67934, 68044, 70212, 69070, 70566, 102191, 107599, 97607, 68486, 92264]]
+sparse: batches [3, 3], median us/frame [113.161, 101.343], delta -10.4%, samples ns/frame [[104581, 69040, 69847, 70942, 92664, 147120, 127127, 121741, 123526, 86946, 130029, 165070], [71109, 82091, 109367, 88871, 93319, 69284, 115989, 128032, 130098, 117872, 91994, 113701]]
+alternating: batches [2, 2], median us/frame [97.8495, 94.11], delta -3.8%, samples ns/frame [[80368, 96450, 104582, 84736, 122075, 76190, 99249, 122913, 106223, 70409, 122740, 68144], [91211, 96762, 110755, 78033, 107278, 131454, 91458, 110609, 71673, 90515, 134785, 73585]]
+overlap: batches [2, 64], median us/frame [98.6755, 285.2935], delta +189.1%, samples ns/frame [[86417, 112471, 93570, 117005, 123214, 86007, 97135, 76944, 84530, 121971, 121442, 100216], [269508, 219910, 297805, 334312, 343827, 213848, 235953, 287330, 253510, 353183, 373877, 283257]]
+ordinary RSS increase (MiB), median for 128 scenes: 25.27 25.8575 {'base': [25.27, 25.27, 25.305, 25.246], 'candidate': [26.203, 25.906, 25.684, 25.809]}
+sparse RSS increase (MiB), median for 128 scenes: 25.709 25.948999999999998 {'base': [26.547, 25.613, 25.543, 25.805], 'candidate': [26.617, 25.941, 25.957, 25.891]}
+alternating RSS increase (MiB), median for 128 scenes: 23.3715 22.607 {'base': [23.434, 22.535, 23.512, 23.309], 'candidate': [22.652, 22.562, 22.66, 22.555]}
+overlap RSS increase (MiB), median for 128 scenes: 22.8475 33.086 {'base': [23.0, 22.047, 22.695, 23.777], 'candidate': [33.059, 33.074, 33.102, 33.098]}
